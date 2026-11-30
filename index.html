@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Blob Hangout">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-512.png">
+<link rel="stylesheet" href="./style.css">
+<title>Blob Hangout</title>
+</head>
+<body>
+<div id="game"></div>\n<div class="desktop-help">WASD / Arrow keys: Move<br>Space: Jump<br>F: Toggle Fly<br>Drag mouse: Rotate camera</div>
+<div class="topbar">
+  <div class="brand"><span class="logo">●</span><div><b>Blob Hangout</b><small>GLOBAL CITY</small></div></div>
+  <div class="online"><i></i><span id="onlineCount">1 here</span></div>
+</div>
+<div class="hud">
+  <div class="identity"><span id="myBlob" class="mini-blob">●</span><span id="playerName">Blob</span></div>
+  <button id="menuButton" class="round" aria-label="Open menu">☰</button>
+</div>
+<div id="menu" class="panel hidden">
+  <div class="panel-head"><h2>Hangout menu</h2><button class="x" id="closeMenu">×</button></div>
+  <label>Nickname<input id="nickname" maxlength="16" placeholder="Your blob name"></label>
+  <label>Blob colour<input id="blobColor" type="color" value="#7c83ff"></label>
+  <button id="saveProfile" class="primary">Save profile</button>
+  <p class="muted">Everyone joins the same global city. Choose a nickname and colour.</p>
+  <hr>
+  <h3>Connection setup</h3>
+  <p class="muted">The owner sets these once, then shares the website. Use a Supabase public anon/publishable key only.</p>
+  <label>Supabase project URL<input id="supabaseUrl" placeholder="https://project.supabase.co"></label>
+  <label>Supabase public key<textarea id="supabaseKey" rows="2" placeholder="Public anon / publishable key"></textarea></label>
+  <button id="saveConnection" class="secondary">Save connection</button>
+  <p id="connectionMessage" class="muted"></p>
+</div>
+<div class="bottom-ui">
+  <div class="power-dock">
+    <div class="dock-title">YOUR POWERS <span>Tap to toggle</span></div>
+    <div id="powerList" class="power-list"></div>
+  </div>
+  <div class="mobile-controls">
+    <div class="joystick" id="joystick"><div class="stick" id="stick"></div></div>
+    <div class="action-buttons">
+      <button id="jumpButton" class="action">↑<small>JUMP</small></button>
+      <button id="flyButton" class="action">✦<small>FLY</small></button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<div id="welcome" class="welcome">
+  <div class="welcome-card">
+    <div class="welcome-logo">●</div>
+    <h1>Blob Hangout</h1>
+    <p>A city full of blobs. Explore, meet people and mess around.</p>
+    <input id="startName" maxlength="16" placeholder="Choose your blob name">
+    <button id="enterButton" class="primary">Enter the city</button>
+    <small>One global lobby · Best with Wi-Fi</small>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
